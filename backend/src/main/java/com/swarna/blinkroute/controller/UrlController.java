@@ -63,4 +63,10 @@ public class UrlController {
         return new String("Expiry date updated successfully");
     }
 
+    @GetMapping("/deleteUrl")
+    public String deleteUrl() {
+        urlDAO.delete(1L);
+        return new String("URL deleted successfully");
+    }
+
 }

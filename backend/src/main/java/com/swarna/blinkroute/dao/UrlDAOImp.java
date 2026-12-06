@@ -45,4 +45,13 @@ public class UrlDAOImp implements UrlDAO {
         entityManager.merge(url);
     }
 
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        Url url = entityManager.find(Url.class, id);
+        if (url != null) {
+            entityManager.remove(url);
+        }
+    }
+
 }
