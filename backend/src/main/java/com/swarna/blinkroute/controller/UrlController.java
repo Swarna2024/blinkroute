@@ -32,7 +32,8 @@ public class UrlController {
     @GetMapping("/testing")
     public String createTestData() {
 
-        Url url1 = new Url("http://www.google.com", "xyz123", LocalDateTime.now(), LocalDateTime.now(), 1);
+        Url url1 = new Url("http://www.linkedIn.com", generateShortCode(), LocalDateTime.now(), LocalDateTime.now(),
+                1);
         urlDAO.save(url1);
 
         return new String("Test data created successfully");
@@ -67,6 +68,12 @@ public class UrlController {
     public String deleteUrl() {
         urlDAO.delete(1L);
         return new String("URL deleted successfully");
+    }
+
+    @GetMapping("/deleteAllUrls")
+    public String deleteAllUrls() {
+        urlDAO.deleteAll();
+        return new String("All URLs deleted successfully");
     }
 
 }

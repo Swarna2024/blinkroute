@@ -54,4 +54,10 @@ public class UrlDAOImp implements UrlDAO {
         }
     }
 
+    @Override 
+    @Transactional 
+    public void deleteAll() {
+        entityManager.createQuery("DELETE FROM Url").executeUpdate();
+    }
+
 }

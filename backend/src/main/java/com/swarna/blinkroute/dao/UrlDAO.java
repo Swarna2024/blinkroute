@@ -14,4 +14,6 @@ public interface UrlDAO {
     void update(Url url);
 
     void delete(Long id);
+
+    void deleteAll();
 }
